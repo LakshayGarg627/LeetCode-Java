@@ -1,27 +1,28 @@
 class Solution {
-    public int sum1(int n){
-        int sum=0;
-        while(n!=0){
-            int rem=n%10;
-            sum=sum+(rem*rem);
-            n=n/10;
+    public int sum(int n){
+        int s=0;
+        int temp=n;
+        while(temp>0){
+            int rem=temp%10;
+            s=s+(rem*rem);
+            temp=temp/10;
         }
-        return sum;
+        return s;
     }
     public boolean isHappy(int n) {
+        if(n==1){
+            return true;
+        }
         HashSet<Integer> set=new HashSet<>();
-        int a=n;
         while(true){
-            int sq=sum1(n);
-            n=sq;
-            if(sq==1){
+            int num=sum(n);
+            n=num;
+            if(n==1){
                 return true;
-            }
-            if(set.contains(sq)){
+            }else if(set.contains(n)){
                 return false;
             }
-            set.add(sq);
+            set.add(n);
         }
-        
     }
 }
